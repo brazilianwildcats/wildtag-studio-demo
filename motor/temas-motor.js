@@ -770,17 +770,19 @@ function construir(tema, cfg) {
   const el = document.createElement("div");
   el.className = "tg" + (mini ? " mini" : "") + (tema.tinta ? " tinta" : "");
   el.style.cssText = `--fn:"${FN}";--fs:"${FS}";width:${f1(RM + cw + ext + 30)}px;height:${f1(Ht)}px;--acc:${c.acc};--tinta:${tema.tinta || "#fff"}`;
+  // barra de tempo: o texto sobe um pouco e a barra desce, para ela não encostar no nome (pedido do usuário, 06/12/2026)
+  const sobe = cfg.barra ? (mini ? 6 : 10) : 0, barraPe = mini ? 2 : 11;
   el.innerHTML = `
     ${mini ? chips : ""}
     <div class="cw" style="left:${RM}px;top:${f1(top)}px;width:${f1(cw + ext)}px;height:${H}px">
       <svg width="${f1(cw + ext)}" height="${H}" viewBox="0 0 ${f1(cw + ext)} ${H}"><defs>${defs}</defs>${svg}</svg>
       ${semMed ? "" : `<div class="dv" style="left:${f1(RM + (mini ? 8 : 13))}px;top:${f1(H * .16)}px;height:${f1(H * .68)}px;width:${mini ? 2 : 3}px"></div>`}
-      <div class="txt" style="left:${f1(textX)}px;height:${H}px">
+      <div class="txt" style="left:${f1(textX)}px;top:${-sobe}px;height:${H}px">
         ${mini ? "" : chips}
         <div class="nm"></div>
         <div class="scr"><span class="sci"></span><i class="caret"></i></div>
       </div>
-      ${cfg.barra ? `<div class="prog" style="left:${f1(textX)}px;width:${f1(tw)}px;bottom:${mini ? 6 : 14}px"><i></i></div>` : ""}
+      ${cfg.barra ? `<div class="prog" style="left:${f1(textX)}px;width:${f1(tw)}px;bottom:${barraPe}px"><i></i></div>` : ""}
     </div>
     ${semMed ? "" : `<div class="med" style="left:0;top:${f1(top + H / 2 - D / 2)}px;width:${D}px;height:${D}px">
       <svg width="${S}" height="${S}" viewBox="${-S / 2} ${-S / 2} ${S} ${S}" style="left:${-(S - D) / 2}px;top:${-(S - D) / 2}px">${md}</svg>
