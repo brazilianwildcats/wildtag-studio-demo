@@ -243,6 +243,7 @@ function montaTamanhos() {
     slot.style.cssText = "left:52px;bottom:70px;transform:scale(1)";
     const k = caixa.clientWidth / 1300; cena.style.transform = `scale(${k})`; caixa.style.height = Math.round(330 * k) + "px";
     o._slot = slot; o._w = el.offsetWidth;
+    const sm = o.querySelector(".vz-txt-op small"); if (sm) o.title = sm.textContent;   // a frase fica no "parar o mouse em cima"
   });
   ajustaTamanhos();
 }
