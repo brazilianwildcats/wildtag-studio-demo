@@ -1,0 +1,49 @@
+/* WildTag Studio — fontes (todas gratuitas: OFL / licença DejaVu) e desenho das etiquetas. */
+@font-face { font-family: "Lato Black"; src: url("fontes/Lato-Black.ttf"); }
+@font-face { font-family: "Inter B"; src: url("fontes/Inter-Bold.ttf"); }
+@font-face { font-family: "Inter SB"; src: url("fontes/Inter-SemiBold.ttf"); }
+@font-face { font-family: "Inter M"; src: url("fontes/Inter-Medium.ttf"); }
+@font-face { font-family: "Inter SBI"; src: url("fontes/Inter-SemiBoldItalic.ttf"); }
+@font-face { font-family: "Inter BI"; src: url("fontes/Inter-BoldItalic.ttf"); }
+@font-face { font-family: "DejaVu Sans B"; src: url("fontes/DejaVuSans-Bold.ttf"); }
+@font-face { font-family: "DejaVu Serif B"; src: url("fontes/DejaVuSerif-Bold.ttf"); }
+@font-face { font-family: "DejaVu Serif I"; src: url("fontes/DejaVuSerif-Italic.ttf"); }
+@font-face { font-family: "DejaVu Sans I"; src: url("fontes/DejaVuSans-Oblique.ttf"); }
+@font-face { font-family: "DejaVu Sans BI"; src: url("fontes/DejaVuSans-BoldOblique.ttf"); }
+@font-face { font-family: "STIX I"; src: url("fontes/STIXGeneralItalic.ttf"); }
+@font-face { font-family: "STIX B"; src: url("fontes/STIXGeneralBol.ttf"); }
+:root { --halo: 0 0 1px #080a09, 0 0 2px #080a09, 0 0 3px #080a09, 0 2px 10px rgba(0,0,0,.85), 0 0 24px rgba(0,0,0,.55); }
+.slot { position: absolute; transform-origin: 0 100%; }
+/* ---------- etiquetas novas (temas 1–10) ---------- */
+.tg { position: relative; }
+.tg .cw { position: absolute; }
+.tg .cw > svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.tg .med { position: absolute; filter: drop-shadow(0 6px 12px rgba(0,0,0,.6)); }
+.tg .med svg { position: absolute; overflow: visible; }
+.tg .txt { position: absolute; top: 0; display: flex; flex-direction: column; justify-content: center; }
+.tg .chips { display: flex; white-space: nowrap; align-items: center; gap: 10px; margin-bottom: 3px; height: 30px; }
+.tg .sp { background: var(--acc); color: #0c100e; font-family: "Inter SB"; font-weight: normal; font-size: 17px; letter-spacing: 2.5px; padding: 4px 12px 3px 13px; border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,.4); }
+.tg .cd { border: 2px solid #fff; color: #fff; font-family: "Inter SB"; font-weight: normal; font-size: 16px; letter-spacing: 1px; padding: 1px 8px 0; border-radius: 7px; text-shadow: var(--halo); }
+.tg .cd.cor { border-color: transparent; text-shadow: none; }
+.tg .lb { color: #fff; font-family: "Inter SB"; font-weight: normal; font-size: 16px; letter-spacing: 1.5px; text-shadow: var(--halo); white-space: nowrap; }
+.tg .nm { font-family: var(--fn, "Lato Black"); font-weight: normal; font-size: 56px; line-height: 62px; color: #fff; text-shadow: var(--halo); white-space: nowrap; }
+.tg .scr { display: flex; align-items: center; height: 38px; }
+.tg .sci { font-family: var(--fs, "Inter SBI"); font-style: normal; font-size: 31px; line-height: 38px; color: #e4e8e4; text-shadow: var(--halo); white-space: nowrap; }
+.tg .caret { width: 3px; height: 28px; background: var(--acc); margin-left: 4px; box-shadow: 0 0 0 1px #080a09; }
+.tg .dv { position: absolute; width: 3px; border-radius: 2px; background: var(--acc); box-shadow: 0 0 0 1px rgba(8,10,9,.6); transform-origin: 50% 0; }
+.tg .prog { position: absolute; height: 3px; border-radius: 2px; background: rgba(255,255,255,.18); }
+.tg .prog i { position: absolute; inset: 0; border-radius: 2px; background: var(--acc); transform-origin: 0 50%; }
+.ch { display: inline-block; white-space: pre; }
+.tg.mini > .chips { position: absolute; display: flex; align-items: center; gap: 7px; margin: 0; width: max-content; white-space: nowrap; }
+.tg.mini .sp { font-size: 12.5px; letter-spacing: 1.8px; padding: 3px 9px 2px 10px; border-radius: 5px; }
+.tg.mini .cd { font-size: 11.5px; padding: 0 6px; border-width: 1.5px; border-radius: 5px; }
+.tg.mini .lb { font-size: 11.5px; letter-spacing: 1.3px; }
+.tg.mini .nm { font-size: 40px; line-height: 46px; }
+.tg.mini .scr { height: 28px; }
+.tg.mini .sci { font-size: 22px; line-height: 28px; }
+.tg.mini .caret { width: 2px; height: 20px; }
+.tg.mini .med { filter: drop-shadow(0 3px 7px rgba(0,0,0,.6)); }
+.tg.tinta .txt .nm { color: var(--tinta); text-shadow: none; }
+.tg.tinta .txt .sci { color: var(--tinta); opacity: .8; text-shadow: none; }
+.tg.tinta:not(.mini) .lb { color: var(--tinta); text-shadow: none; }
+.tg.tinta:not(.mini) .cd:not(.cor) { border-color: var(--tinta); color: var(--tinta); text-shadow: none; }

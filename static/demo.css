@@ -1,0 +1,11 @@
+/* WildTag Studio — demonstração online: faixa no alto e o que só funciona no programa instalado */
+.demo-faixa { display: flex; align-items: center; gap: 12px; padding: 9px 18px; background: linear-gradient(90deg, #2a2108, #1a1606);
+  border-bottom: 1px solid rgba(230, 169, 30, .45); font-size: 13.5px; color: var(--text); flex-wrap: wrap; }
+.demo-selo { background: var(--amber); color: #15110a; font-weight: 800; letter-spacing: .08em; font-size: 11.5px; padding: 3px 8px; border-radius: 5px; }
+.demo-txt { flex: 1 1 320px; }
+.demo-baixar[disabled] { opacity: .75; cursor: default; }
+.demo-caixa { margin: 12px 0; padding: 10px 13px; border: 1px dashed rgba(230, 169, 30, .55); border-radius: var(--radius-s);
+  background: var(--amber-soft); color: var(--text); font-size: 13.5px; line-height: 1.45; }
+.demo-off { opacity: .45; cursor: not-allowed !important; }
+label.demo-off input { cursor: not-allowed; }
+.demo-so { color: var(--muted); font-size: 12px; align-self: center; }

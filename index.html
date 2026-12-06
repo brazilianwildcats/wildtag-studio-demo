@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>WildTag Studio — demo</title>
+<link rel="icon" href="static/icone.svg" />
+<link rel="stylesheet" href="motor/temas-motor.css" />
+<link rel="stylesheet" href="static/estilo.css" />
+<link rel="stylesheet" href="static/demo.css" />
+<script src="motor/gsap.min.js"></script>
+<script src="motor/temas-motor.js"></script>
+<script src="static/i18n.js"></script>
+<script src="static/gerador.js"></script>
+</head>
+<body>
+<header class="topo"><div class="in">
+  <div class="marca"><div class="logo"><img src="static/icone.svg" alt="" /></div>
+    <div><b>WILDTAG STUDIO</b><small><span class="canal">@brazilianwildcats</span> <span id="versao"></span></small></div></div>
+  <nav class="etapas">
+    <button class="etapa" data-aba="criar"><span class="num">1</span><span data-t>Visual da etiqueta</span></button>
+    <button class="etapa" data-aba="gerar"><span class="num">2</span><span data-t>Gerar as etiquetas</span></button>
+  </nav>
+  <select id="idioma" class="seletor-idioma" title="Idioma / Language / Sprache"></select>
+</div></header>
+
+<main>
+<!-- ============================================================ 1. visual da etiqueta (igual ao "Visual do canal" do Editor) -->
+<section class="tela" id="aba-criar">
+  <div class="cab"><div><h1 data-t>Visual da etiqueta</h1>
+    <p class="sub" data-t>Escolha um dos temas prontos, o tamanho e as cores. No fim da página você personaliza o tema peça por peça. Salve com um nome para gerar as etiquetas dos seus animais.</p></div></div>
+
+  <div class="vz-topo">
+    <div>
+      <div class="vz-previa" id="previa"><span class="vz-rotulo selo amb" data-t>Prévia · como vai aparecer no vídeo</span></div>
+      <div class="vz-ctrl">
+        <button class="btn peq" id="bt-denovo" data-t>↺ Ver de novo</button><span class="vz-sep"></span>
+        <button class="btn peq" data-fundo="dia" data-t>☀ Dia</button><button class="btn peq" data-fundo="noite" data-t>☾ Noite</button>
+        <button class="btn peq" data-fundo="foto" data-t>🖼 Uma foto minha…</button><input type="file" id="foto" accept="image/*" hidden />
+        <span class="vz-sep"></span><button class="btn peq" id="zoom-escolhida" data-t>🔍 Aproximar</button>
+      </div>
+      <div class="painel" style="margin:12px 0 0">
+        <div class="tit"><div><h2 data-t>Cores do tema</h2><p data-t>Escolha uma paleta pronta ou cada cor à mão.</p></div>
+          <button class="btn peq" id="bt-restaurar" data-t>Voltar às cores do tema</button></div>
+        <div class="vz-paletas" id="paletas"></div>
+        <div class="vz-cores">
+          <label class="vz-cor"><input type="color" id="cor-acc" /> <span data-t>Destaque</span></label>
+          <label class="vz-cor"><input type="color" id="cor-acc2" /> <span id="rot-acc2"></span></label>
+          <label class="vz-cor"><input type="color" id="cor-panel" /> <span data-t>Fundo do painel</span></label>
+          <label class="vz-cor"><span data-t>Transparência</span> <input type="range" id="cor-alpha" min="0.3" max="1" step="0.01" /></label>
+        </div>
+        <div class="vz-aviso" id="contraste" hidden data-t>⚠ Com esse fundo, o texto pode ficar difícil de ler no vídeo. Escureça o fundo ou aumente a transparência.</div>
+      </div>
+    </div>
+    <div class="vz-lado">
+      <div class="painel" style="margin:0">
+        <div class="tit"><div><h2 data-t>Tamanho da etiqueta</h2><p data-t>Compare os dois no mesmo tamanho do vídeo.</p></div></div>
+        <div class="vz-opcoes" id="tamanhos">
+          <div class="vz-opcao" data-v="mini"><div class="vz-cena-tam"><div class="vz-cena fundo-dia"></div></div>
+            <div class="vz-txt-op"><b data-t>Minimalista</b> <span class="selo ok" data-t>Recomendado</span><span class="vz-medida"></span><br><small data-t>Ocupa pouco espaço e deixa o animal à vista.</small></div></div>
+          <div class="vz-opcao" data-v="completo"><div class="vz-cena-tam"><div class="vz-cena fundo-dia"></div></div>
+            <div class="vz-txt-op"><b data-t>Completo</b><span class="vz-medida"></span><br><small data-t>Maior, com mais detalhe no desenho.</small></div></div>
+        </div>
+        <!-- tamanho no vídeo: barra livre com 3 pontos prontos (pedido do usuário, 06/12/2026) -->
+        <div class="tam" id="tam-caixa">
+          <div class="tam-cab"><span data-t>Tamanho no vídeo</span> <b id="tam-v">100%</b></div>
+          <div class="tam-trilho">
+            <div class="tam-pontos" id="tam-pontos"></div>
+            <input type="range" id="tam" min="60" max="150" step="1" value="100" />
+          </div>
+          <div class="tam-nomes" id="tam-nomes"></div>
+        </div>
+      </div>
+      <div class="painel" style="margin:0">
+        <span class="selo ok" data-t>✓ Escolhido</span>
+        <div class="vz-nome" id="vz-nome"></div><div class="mut small" id="vz-sub"></div><div class="vz-amostras" id="amostras"></div>
+        <div class="vz-bloco">
+          <span class="small mut" data-t>Já salvou? Gere as etiquetas dos seus animais:</span>
+          <button class="btn" id="bt-ir-gerar" data-t>Gerar as etiquetas →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="painel" style="margin-top:16px">
+    <div class="tit"><div><h2 data-t>Escolha o tema</h2><p id="temas-dica"></p></div></div>
+    <div class="vz-abas" id="abas"></div>
+    <div class="vz-grade" id="grade"></div>
+    <details class="fino" id="fino">
+      <summary><span data-t>Ajuste fino</span> <small data-t>posição, velocidade, borda, fontes, entrada e o que aparece na etiqueta</small></summary>
+      <div class="ajustes" id="ajustes"></div>
+    </details>
+  </div>
+
+  <div class="painel criar fechado" id="criar">
+    <div class="tit abre" id="criar-abre" role="button" tabindex="0" aria-expanded="false">
+      <div><h2><span class="seta">▸</span> <span data-t>🧩 Personalize peça por peça</span></h2>
+      <p data-t>Monte o seu tema misturando peças dos 30 temas. Cada miniatura já mostra a etiqueta com aquela troca, nas suas cores e no seu tamanho: clique para usar. A prévia lá em cima muda na hora.</p></div>
+      <span class="faint small so-fechado" data-t>clique para abrir</span></div>
+    <div class="criar-corpo">
+    <div class="linha criar-botoes">
+      <button class="btn fantasma peq" id="bt-voltar" data-t>↶ Desfazer</button>
+      <button class="btn peq" id="bt-surpresa" data-t>🎲 Surpreenda-me</button>
+    </div>
+    <div id="pecas"></div>
+    </div>
+  </div>
+
+  <footer class="acoes"><div class="in">
+    <div class="status" id="status-tema"></div>
+    <input id="nome-tema" class="campo" maxlength="60" data-tp placeholder="Nome do tema (ex.: Floresta dourada)" />
+    <button class="btn prim" id="bt-salvar" data-t>💾 Salvar o tema</button>
+  </div></footer>
+</section>
+
+<!-- ============================================================ 2. gerar as etiquetas -->
+<section class="tela" id="aba-gerar">
+  <div class="cab"><div><h1 data-t>Gerar as etiquetas</h1>
+    <p class="sub" data-t>Escolha o tema, digite os animais e o formato do seu editor de vídeo. Cada animal vira um arquivo pronto para pôr numa trilha acima do vídeo.</p></div></div>
+
+  <div class="gerar-topo">
+    <div>
+      <div class="vz-previa" id="previa-gerar"><span class="vz-rotulo selo amb" data-t>Prévia · como vai aparecer no vídeo</span></div>
+      <div class="vz-ctrl">
+        <button class="btn peq" id="play-gerar" data-t>↺ Ver de novo</button><span class="vz-sep"></span>
+        <button class="btn peq" data-fundo="dia" data-t>☀ Dia</button><button class="btn peq" data-fundo="noite" data-t>☾ Noite</button>
+      </div>
+    </div>
+    <div class="painel" style="margin:0">
+      <div class="tit"><div><h2 data-t>Tema</h2><p data-t>Os temas que você salvou na aba 1.</p></div></div>
+      <div class="linha"><select id="tema-gerar" class="campo" style="flex:1"></select></div>
+      <div class="linha"><button class="btn peq" id="bt-ir-criar" data-t>← Mudar o visual</button></div>
+    </div>
+  </div>
+
+  <div class="painel" style="margin-top:16px">
+    <div class="tit"><div><h2 data-t>Animais</h2>
+      <p data-t>Digite o nome (comum ou científico) e escolha na lista do iNaturalist. O nome comum vem no idioma da etiqueta; o status de conservação (IUCN) entra sozinho. Você pode corrigir o nome depois.</p></div></div>
+    <div class="linha">
+      <label class="small mut"><span data-t>Idioma dos nomes na etiqueta:</span> <select id="idioma-etq" class="campo"></select></label>
+      <label class="chk small"><input type="checkbox" id="lista-br" /> <span data-t>Usar também a Lista Nacional de espécies ameaçadas do Brasil (quando for mais grave)</span></label>
+    </div>
+    <div class="busca">
+      <input id="busca" class="campo" autocomplete="off" data-tp placeholder="Ex.: onça-pintada, ocelot, Puma concolor…" />
+      <div id="sugestoes" hidden></div>
+    </div>
+    <details class="colar">
+      <summary data-t>Colar uma lista de nomes (um por linha)</summary>
+      <textarea id="lista-nomes" class="campo" rows="5"></textarea>
+      <div class="linha"><button class="btn peq" id="bt-colar" data-t>Procurar todos</button>
+        <span class="small" data-t>Cada nome pega o 1º resultado do iNaturalist — confira a lista depois.</span></div>
+    </details>
+    <table id="animais"><thead><tr><th data-t>Nome na etiqueta</th><th data-t>Nome científico</th><th>IUCN</th><th data-t>Pronta</th><th></th></tr></thead><tbody></tbody></table>
+    <p class="dica" id="sem-animais" data-t>Nenhum animal ainda.</p>
+    <button class="btn peq" id="bt-manual" data-t>+ Animal sem o iNaturalist (digitar tudo)</button>
+  </div>
+
+  <div class="painel">
+    <div class="tit"><div><h2 data-t>Arquivos</h2></div></div>
+    <div class="opcoes-saida">
+      <label><span data-t>Resolução</span>
+        <select id="resolucao" class="campo">
+          <option value="1080p">Full HD · 1920 × 1080</option>
+          <option value="1440p">2K · 2560 × 1440</option>
+          <option value="2160p">4K · 3840 × 2160</option>
+          <option value="vertical" data-t>Vertical · 1080 × 1920 (Reels, Shorts, TikTok)</option>
+        </select></label>
+      <label><span data-t>Formato (conforme o seu editor)</span>
+        <select id="formato" class="campo">
+          <option value="mov" data-t>.mov com transparência (ProRes 4444) — DaVinci Resolve, Premiere, Final Cut</option>
+          <option value="png" data-t>Sequência de PNG com transparência — qualquer editor</option>
+          <option value="verde" data-t>MP4 com fundo verde (chroma key) — CapCut, celular</option>
+        </select></label>
+      <label><span><span data-t>Duração</span> <b id="dur-v"></b></span>
+        <input type="range" id="dur" min="3" max="12" step="0.5" value="5.5" /></label>
+      <label><span data-t>Quadros por segundo</span>
+        <select id="fps" class="campo"><option>24</option><option>25</option><option selected>30</option><option>50</option><option>60</option></select></label>
+    </div>
+    <p class="dica" id="dica-formato"></p>
+    <label class="chk refazer"><input type="checkbox" id="refazer" /> <span data-t>Refazer também as etiquetas que já estão prontas (✓)</span></label>
+    <p class="dica pequena" id="dica-refazer"></p>
+    <div id="progresso" hidden>
+      <div class="barra"><i></i></div>
+      <div id="progresso-txt"></div>
+      <ul id="feitos"></ul>
+      <details class="log-det" id="log-det">
+        <summary><span data-t>Ver o que o programa está fazendo</span> <small data-t>(todos os detalhes da geração)</small></summary>
+        <pre id="log"></pre>
+        <button class="btn peq" id="bt-log" data-t>📄 Exportar o log</button>
+      </details>
+    </div>
+  </div>
+
+  <footer class="acoes"><div class="in">
+    <div class="status" id="status-gerar"></div>
+    <button class="btn" id="bt-pasta" data-t>📂 Abrir a pasta das etiquetas</button>
+    <button class="btn perigo" id="bt-cancelar" hidden data-t>Parar</button>
+    <button class="btn prim grande" id="bt-gerar" data-t>▶ Gerar as etiquetas</button>
+  </div></footer>
+</section>
+</main>
+<div class="toasts" id="toasts"></div>
+<script src="static/demo-dados.js"></script>
+<script src="static/demo.js"></script>
+<script src="static/app.js"></script>
+</body>
+</html>
