@@ -586,6 +586,7 @@ function statusGerar() {
   const tm = temaParaGerar();
   q("#status-gerar").innerHTML = tm
     ? t("Tema: <b>{t}</b> · {n} animal(is)", { t: esc(tm.nome), n: S.animais.length })
+      + ` · ${q("#resolucao").value === "vertical" ? "1080 × 1920" : q("#resolucao").value} · ${{ mov: ".mov", png: "PNG", verde: "MP4" }[q("#formato").value] || ""}`
     : esc(t("Nenhum tema ainda — crie um na aba 1"));
   dicaFormato();
 }
@@ -828,7 +829,7 @@ async function inicia() {
   q("#bt-manual").onclick = () => { S.animais.push({ nome: "", sci: "", iucn: "", confira: true, editado: true }); montaAnimais(); qa("#animais tbody tr:last-child input")[0].focus(); };
   q("#idioma-etq").onchange = () => trocaIdiomaEtq(true);
   q("#lista-br").onchange = () => { api("/api/prefs", { listaBR: q("#lista-br").checked }).catch(() => {}); trocaIdiomaEtq(); };
-  for (const k of ["resolucao", "formato", "fps", "dur"]) q("#" + k).oninput = () => { dicaFormato(); if (k === "resolucao") desenhaGerar(); };
+  for (const k of ["resolucao", "formato", "fps", "dur"]) q("#" + k).oninput = () => { statusGerar(); if (k === "resolucao") desenhaGerar(); };
   q("#bt-gerar").onclick = gera;
   q("#refazer").onchange = pintaProntas;
   q("#bt-log").onclick = exportaLog;

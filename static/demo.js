@@ -149,18 +149,18 @@ function demoTela() {
   // aba 2: o que só funciona no programa instalado fica apagado, com o motivo à vista
   const caixa = document.createElement("p");
   caixa.className = "demo-caixa"; caixa.textContent = dt("caixa");
-  const prog = document.querySelector("#progresso");
-  if (prog) prog.parentNode.insertBefore(caixa, prog);
+  const btG = document.getElementById("bt-gerar");
+  if (btG) btG.parentNode.insertBefore(caixa, btG);
   for (const id of ["bt-gerar", "bt-pasta", "refazer"]) {
     const el = document.getElementById(id);
     if (!el) continue;
     el.disabled = true; el.title = dt("gerar"); el.classList.add("demo-off");
     new MutationObserver(() => { if (!el.disabled) el.disabled = true; }).observe(el, { attributes: true, attributeFilter: ["disabled"] });
   }
-  const bt = document.getElementById("bt-gerar");
-  if (bt) {
+  const sec = document.querySelector(".gerar-sec");
+  if (sec) {
     const etiqueta = document.createElement("small"); etiqueta.className = "demo-so"; etiqueta.textContent = "🔒 " + dt("so_instalado");
-    bt.parentNode.insertBefore(etiqueta, bt);
+    sec.appendChild(etiqueta);
   }
   const ref = document.getElementById("refazer");
   if (ref && ref.closest("label")) ref.closest("label").classList.add("demo-off");

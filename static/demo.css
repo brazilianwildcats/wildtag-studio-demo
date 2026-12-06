@@ -9,3 +9,5 @@
 .demo-off { opacity: .45; cursor: not-allowed !important; }
 label.demo-off input { cursor: not-allowed; }
 .demo-so { color: var(--muted); font-size: 12px; align-self: center; }
+/* na demo o botão de gerar continua grande e à vista (apagado só um pouco), com o cadeado ao lado */
+#bt-gerar.demo-off { opacity: .72; box-shadow: none; }
