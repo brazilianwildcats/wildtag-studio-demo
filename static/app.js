@@ -488,7 +488,7 @@ function abreTema(i) {
   tudo();
 }
 async function apagaTema(tm) {
-  if (!confirm(t("Apagar o tema \"{n}\"? Ele vai para a pasta \"Temas apagados\" (dá para recuperar).", { n: tm.nome }))) return;
+  if (!confirm(t("Apagar o tema \"{n}\"? Ele vai para a pasta dos temas apagados (dá para recuperar).", { n: tm.nome }))) return;
   try {
     const r = await api("/api/temas/apagar", { arquivo: tm.arquivo });
     S.temas = r.temas;
@@ -840,6 +840,7 @@ async function inicia() {
   q("#refazer").onchange = pintaProntas;
   q("#bt-log").onclick = exportaLog;
   q("#bt-cancelar").onclick = () => api("/api/cancelar", {}).catch(() => {});
+  q("#bt-pasta-temas").onclick = () => api("/api/abrir", { pasta: "temas" }).catch(e => aviso(e.message));
   q("#bt-pasta").onclick = () => api("/api/abrir", { caminho: q("#bt-pasta").dataset.pasta || "" }).catch(e => aviso(e.message));
   addEventListener("resize", () => { clearTimeout(inicia.t); inicia.t = setTimeout(() => { if (S.aba === "criar") { montaTamanhos(); montaGrade(); montaPecas(); } }, 200); });
   trocaAba(localStorage.getItem("wildtag-aba") || (S.temas.length ? "gerar" : "criar"));

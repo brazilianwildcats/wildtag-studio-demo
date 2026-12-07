@@ -102,7 +102,7 @@ async function detalheInat(id, idioma, br) {
 const nomeArquivo = n => String(n || "").normalize("NFC").replace(/[<>:"/\\|?*\x00-\x1f]/g, "").trim().replace(/^[. ]+|[. ]+$/g, "").slice(0, 80) || "Tema";
 const listaTemas = () => demoLe("temas", []).sort((a, b) => a.nome.localeCompare(b.nome, undefined, { sensitivity: "base" }));
 
-const demoSalvo = () => dt("salvo");   // montar_demo.py põe esta frase no lugar de "Tema salvo em Dados do usuário…"
+const demoSalvo = () => dt("salvo");   // montar_demo.py põe esta frase no lugar de "Tema salvo! Agora é só gerar…"
 
 /* ---------------------------------------------------------------- a api() da demo (no lugar do servidor do PC) */
 async function api(caminho, corpo) {
@@ -157,6 +157,9 @@ function demoTela() {
     el.disabled = true; el.title = dt("gerar"); el.classList.add("demo-off");
     new MutationObserver(() => { if (!el.disabled) el.disabled = true; }).observe(el, { attributes: true, attributeFilter: ["disabled"] });
   }
+  // na demo os temas ficam no navegador: não há pasta dos temas para abrir
+  const bpt = document.getElementById("bt-pasta-temas");
+  if (bpt) bpt.hidden = true;
   const sec = document.querySelector(".gerar-sec");
   if (sec) {
     const etiqueta = document.createElement("small"); etiqueta.className = "demo-so"; etiqueta.textContent = "🔒 " + dt("so_instalado");

@@ -112,6 +112,8 @@ h2 { font: 650 17px/1.3 var(--font-display); margin: 0 0 4px; }
 .salvar-linha .campo { flex: 1 1 150px; min-width: 0; }
 .salvar-bloco .status { color: var(--muted); line-height: 1.4; }
 .salvar-bloco .status b { color: var(--text); }
+.link-pasta { align-self: flex-start; justify-self: start; background: none; border: 0; padding: 2px 0; color: var(--muted); font: inherit; font-size: 12.5px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.link-pasta:hover { color: var(--amber); }
 .gerar-final { margin-top: 16px; border-color: rgba(230, 169, 30, .45); }
 .gerar-final .status { color: var(--muted); margin: 4px 0 0; }
 .gerar-final .status b { color: var(--text); }

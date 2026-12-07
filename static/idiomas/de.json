@@ -153,7 +153,6 @@
  "Rio e água": "Fluss und Wasser",
  "Risco embaixo": "Strich darunter",
  "Rótulo \"ESPÉCIE\"": "„ART“-Kennzeichen",
- "Salvo em \"Dados do usuário\\Temas\\{f}\"": "Gespeichert in „Dados do usuário\\Temas\\{f}“",
  "Samambaia": "Farn",
  "Savana": "Savanne",
  "Segunda cor": "Zweite Farbe",
@@ -209,7 +208,6 @@
  "🖼 Quadro inteiro": "🖼 Ganzes Bild",
  "Ajuste fino": "Feinabstimmung",
  "Apagar este tema": "Dieses Thema löschen",
- "Apagar o tema \"{n}\"? Ele vai para a pasta \"Temas apagados\" (dá para recuperar).": "Thema „{n}“ löschen? Es kommt in den Ordner „Temas apagados“ (lässt sich wiederherstellen).",
  "Cada uma muda um detalhe do tema escolhido. Escolha outra para continuar refinando, ou ajuste à mão no \"Ajuste fino\".": "Jede ändert ein Detail des gewählten Themas. Wähle eine weitere, um weiter zu verfeinern, oder passe es von Hand unter „Feinabstimmung“ an.",
  "Compare os dois no mesmo tamanho do vídeo.": "Vergleiche beide in derselben Videogröße.",
  "Cores do tema": "Farben des Themas",
@@ -233,7 +231,6 @@
  "Recomendado": "Empfohlen",
  "São {n} temas prontos em {g} grupos. Clique num tema para ver na prévia. Os que você salvar ficam em \"Meus temas\".": "{n} fertige Themen in {g} Gruppen. Klicke auf ein Thema, um es in der Vorschau zu sehen. Gespeicherte findest du unter „Meine Themen“.",
  "Tamanho da etiqueta": "Label-Größe",
- "Tema salvo em \"Dados do usuário\\Temas\\{f}\". Agora é só gerar as etiquetas.": "Thema gespeichert in „Dados do usuário\\Temas\\{f}“. Jetzt nur noch die Labels erstellen.",
  "Tema: <b>{t}</b> · {n} animal(is)": "Thema: <b>{t}</b> · {n} Tier(e)",
  "Transparência": "Transparenz",
  "Visual da etiqueta": "Label-Design",
@@ -367,5 +364,8 @@
  "Pequeno": "Klein",
  "Médio": "Mittel",
  "Nome do tema": "Name des Themas",
- "Último passo": "Letzter Schritt"
+ "Último passo": "Letzter Schritt",
+ "Tema salvo! Agora é só gerar as etiquetas.": "Thema gespeichert! Jetzt nur noch die Labels erstellen.",
+ "Apagar o tema \"{n}\"? Ele vai para a pasta dos temas apagados (dá para recuperar).": "Thema „{n}“ löschen? Es kommt in den Ordner der gelöschten Themen (lässt sich wiederherstellen).",
+ "📂 Abrir a pasta dos temas": "📂 Themen-Ordner öffnen"
 }

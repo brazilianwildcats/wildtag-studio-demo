@@ -153,7 +153,6 @@
  "Rio e água": "River and water",
  "Risco embaixo": "Stroke underneath",
  "Rótulo \"ESPÉCIE\"": "\"SPECIES\" tag",
- "Salvo em \"Dados do usuário\\Temas\\{f}\"": "Saved in \"Dados do usuário\\Temas\\{f}\"",
  "Samambaia": "Fern",
  "Savana": "Savanna",
  "Segunda cor": "Second color",
@@ -209,7 +208,6 @@
  "🖼 Quadro inteiro": "🖼 Full frame",
  "Ajuste fino": "Fine-tuning",
  "Apagar este tema": "Delete this theme",
- "Apagar o tema \"{n}\"? Ele vai para a pasta \"Temas apagados\" (dá para recuperar).": "Delete the theme \"{n}\"? It goes to the \"Temas apagados\" folder (you can get it back).",
  "Cada uma muda um detalhe do tema escolhido. Escolha outra para continuar refinando, ou ajuste à mão no \"Ajuste fino\".": "Each one changes one detail of the chosen theme. Pick another to keep refining, or adjust it by hand in \"Fine-tuning\".",
  "Compare os dois no mesmo tamanho do vídeo.": "Compare both at the same video size.",
  "Cores do tema": "Theme colors",
@@ -233,7 +231,6 @@
  "Recomendado": "Recommended",
  "São {n} temas prontos em {g} grupos. Clique num tema para ver na prévia. Os que você salvar ficam em \"Meus temas\".": "{n} ready-made themes in {g} groups. Click a theme to see it in the preview. The ones you save go to \"My themes\".",
  "Tamanho da etiqueta": "Label size",
- "Tema salvo em \"Dados do usuário\\Temas\\{f}\". Agora é só gerar as etiquetas.": "Theme saved in \"Dados do usuário\\Temas\\{f}\". Now just make the labels.",
  "Tema: <b>{t}</b> · {n} animal(is)": "Theme: <b>{t}</b> · {n} animal(s)",
  "Transparência": "Transparency",
  "Visual da etiqueta": "Label look",
@@ -367,5 +364,8 @@
  "Pequeno": "Small",
  "Médio": "Medium",
  "Nome do tema": "Theme name",
- "Último passo": "Last step"
+ "Último passo": "Last step",
+ "Tema salvo! Agora é só gerar as etiquetas.": "Theme saved! Now just make the labels.",
+ "Apagar o tema \"{n}\"? Ele vai para a pasta dos temas apagados (dá para recuperar).": "Delete the theme \"{n}\"? It goes to the deleted themes folder (you can get it back).",
+ "📂 Abrir a pasta dos temas": "📂 Open the themes folder"
 }

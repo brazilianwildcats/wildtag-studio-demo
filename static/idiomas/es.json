@@ -153,7 +153,6 @@
  "Rio e água": "Río y agua",
  "Risco embaixo": "Trazo debajo",
  "Rótulo \"ESPÉCIE\"": "Rótulo «ESPECIE»",
- "Salvo em \"Dados do usuário\\Temas\\{f}\"": "Guardado en «Dados do usuário\\Temas\\{f}»",
  "Samambaia": "Helecho",
  "Savana": "Sabana",
  "Segunda cor": "Segundo color",
@@ -209,7 +208,6 @@
  "🖼 Quadro inteiro": "🖼 Cuadro completo",
  "Ajuste fino": "Ajuste fino",
  "Apagar este tema": "Borrar este tema",
- "Apagar o tema \"{n}\"? Ele vai para a pasta \"Temas apagados\" (dá para recuperar).": "¿Borrar el tema \"{n}\"? Va a la carpeta \"Temas apagados\" (se puede recuperar).",
  "Cada uma muda um detalhe do tema escolhido. Escolha outra para continuar refinando, ou ajuste à mão no \"Ajuste fino\".": "Cada una cambia un detalle del tema elegido. Elige otra para seguir afinando, o ajústalo a mano en \"Ajuste fino\".",
  "Compare os dois no mesmo tamanho do vídeo.": "Compara los dos al mismo tamaño del video.",
  "Cores do tema": "Colores del tema",
@@ -233,7 +231,6 @@
  "Recomendado": "Recomendado",
  "São {n} temas prontos em {g} grupos. Clique num tema para ver na prévia. Os que você salvar ficam em \"Meus temas\".": "Son {n} temas listos en {g} grupos. Haz clic en un tema para verlo en la vista previa. Los que guardes quedan en \"Mis temas\".",
  "Tamanho da etiqueta": "Tamaño de la etiqueta",
- "Tema salvo em \"Dados do usuário\\Temas\\{f}\". Agora é só gerar as etiquetas.": "Tema guardado en \"Dados do usuário\\Temas\\{f}\". Ahora solo falta generar las etiquetas.",
  "Tema: <b>{t}</b> · {n} animal(is)": "Tema: <b>{t}</b> · {n} animal(es)",
  "Transparência": "Transparencia",
  "Visual da etiqueta": "Diseño de la etiqueta",
@@ -367,5 +364,8 @@
  "Pequeno": "Pequeño",
  "Médio": "Mediano",
  "Nome do tema": "Nombre del tema",
- "Último passo": "Último paso"
+ "Último passo": "Último paso",
+ "Tema salvo! Agora é só gerar as etiquetas.": "¡Tema guardado! Ahora solo falta generar las etiquetas.",
+ "Apagar o tema \"{n}\"? Ele vai para a pasta dos temas apagados (dá para recuperar).": "¿Borrar el tema \"{n}\"? Va a la carpeta de temas borrados (se puede recuperar).",
+ "📂 Abrir a pasta dos temas": "📂 Abrir la carpeta de temas"
 }
