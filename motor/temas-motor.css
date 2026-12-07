@@ -28,6 +28,8 @@
 .tg .lb { color: #fff; font-family: "Inter SB"; font-weight: normal; font-size: 16px; letter-spacing: 1.5px; text-shadow: var(--halo); white-space: nowrap; }
 .tg .nm { font-family: var(--fn, "Lato Black"); font-weight: normal; font-size: 56px; line-height: 62px; color: #fff; text-shadow: var(--halo); white-space: nowrap; }
 .tg .scr { display: flex; align-items: center; height: 38px; }
+.tg.tg-barra:not(.mini) .nm { line-height: 56px; }
+.tg.tg-barra:not(.mini) .scr { height: 34px; }
 .tg .sci { font-family: var(--fs, "Inter SBI"); font-style: normal; font-size: 31px; line-height: 38px; color: #e4e8e4; text-shadow: var(--halo); white-space: nowrap; }
 .tg .caret { width: 3px; height: 28px; background: var(--acc); margin-left: 4px; box-shadow: 0 0 0 1px #080a09; }
 .tg .dv { position: absolute; width: 3px; border-radius: 2px; background: var(--acc); box-shadow: 0 0 0 1px rgba(8,10,9,.6); transform-origin: 50% 0; }

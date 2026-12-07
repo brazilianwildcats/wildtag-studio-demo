@@ -768,10 +768,12 @@ function construir(tema, cfg) {
   const code2 = code ? (cfg.iucnCor ? `<span class="cd cor" style="background:${IUCN[code][1]};color:${IUCN[code][2]}">${code}</span>` : `<span class="cd">${code}</span>`) + `<span class="lb">${lab}</span>` : "";
   const chips = `<div class="chips"${mini ? ` style="left:${f1(RM + textX)}px;top:0;height:${Z.tab}px"` : ""}><span class="sp" style="color:${tema.spTxt || "#0c100e"}">${spL}</span>${code2}</div>`;
   const el = document.createElement("div");
-  el.className = "tg" + (mini ? " mini" : "") + (tema.tinta ? " tinta" : "");
+  el.className = "tg" + (mini ? " mini" : "") + (tema.tinta ? " tinta" : "") + (cfg.barra ? " tg-barra" : "");
   el.style.cssText = `--fn:"${FN}";--fs:"${FS}";width:${f1(RM + cw + ext + 30)}px;height:${f1(Ht)}px;--acc:${c.acc};--tinta:${tema.tinta || "#fff"}`;
-  // barra de tempo: o texto sobe um pouco e a barra desce, para ela não encostar no nome (pedido do usuário, 06/12/2026)
-  const sobe = cfg.barra ? (mini ? 6 : 10) : 0, barraPe = mini ? 2 : 11;
+  // barra de tempo: o texto sobe um pouco e a barra desce, para ela não encostar no nome (pedido do usuário, 06/12/2026).
+  // No completo o texto só sobe 4 px e fica mais justo (classe "tg-barra" — "barra" já é a barra de progresso da tela: nome e científico com linhas menores), senão o
+  // SPECIES encostava na linha de cima do painel (pedido do usuário, 06/12/2026)
+  const sobe = cfg.barra ? (mini ? 6 : 4) : 0, barraPe = mini ? 2 : 8;
   el.innerHTML = `
     ${mini ? chips : ""}
     <div class="cw" style="left:${RM}px;top:${f1(top)}px;width:${f1(cw + ext)}px;height:${H}px">
