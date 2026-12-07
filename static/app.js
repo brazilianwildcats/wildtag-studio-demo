@@ -104,7 +104,7 @@ function desenha(caixa, d, animal, vertical, zoomPedido = 1) {
   ajusta();
   if (!caixa._ro) { caixa._ro = new ResizeObserver(() => caixa._ajusta && caixa._ajusta()); caixa._ro.observe(caixa); }
   caixa._ajusta = ajusta;
-  if (caixa._tl) caixa._tl.kill();
+  if (caixa._tl) { caixa._tl._emLoop = false; caixa._tl.pause(); }
   palco.innerHTML = "";
   const a = d.ajustes, base = (vertical ? 0.9 : 1) * (a.escala || 1), mx = Math.round(52 * base), my = Math.round(70 * base);
   const box = document.createElement("div");
@@ -124,15 +124,20 @@ function desenha(caixa, d, animal, vertical, zoomPedido = 1) {
       zoom = Math.max(1, Math.min(3.2, 0.85 * W / (el.offsetWidth * k + mx * 2), 0.8 * H / (el.offsetHeight * k + my * 2)));
       ajusta();
     }
-    tl = gsap.timeline({ paused: true });
-    tl.add(linha(), 0);
-    tl.seek(3.8, false);
+    tl = linha();   // linha do tempo da Anime.js (parada; tempos em milissegundos)
+    tl.seek(3800);
   } catch (e) { console.error(e); box.textContent = "⚠ " + e.message; }
   caixa._tl = tl;
   return tl;
 }
-const toca = caixa => { if (caixa._tl) caixa._tl.play(0); };
-function emLoop(caixa) { const tl = caixa._tl; if (tl) tl.repeat(-1).repeatDelay(1.2).play(0); }
+const toca = caixa => { const tl = caixa._tl; if (tl) { tl._emLoop = false; tl.restart(); } };
+// toca sem parar, com 1,2 s parada no fim de cada volta
+function emLoop(caixa) {
+  const tl = caixa._tl; if (!tl) return;
+  tl._emLoop = true;
+  tl.onComplete = () => setTimeout(() => { if (tl._emLoop && caixa._tl === tl) tl.restart(); }, 1200);
+  tl.restart();
+}
 
 // miniatura parada no meio da animação (cartões dos temas e tamanhos), como no Editor
 let MINIS = [];
@@ -140,7 +145,7 @@ function miniatura(cena, d, k) {
   const slot = document.createElement("div"); slot.className = "slot"; cena.appendChild(slot);
   const { el, linha } = construir(d.pecas, cfgDe(d, animalExemplo()));
   slot.appendChild(el);
-  const tl = linha(); tl.pause(); tl.seek(3.2, false); MINIS.push(tl);
+  const tl = linha(); tl.seek(3200); MINIS.push(tl);
   return { el, slot };
 }
 
@@ -260,7 +265,7 @@ function montaAbas() {
 }
 
 function montaGrade() {
-  MINIS.forEach(x => x.kill()); MINIS = [];
+  MINIS.forEach(x => x.pause()); MINIS = [];
   const grade = q("#grade"); esquece(grade); grade.innerHTML = "";
   const cartao = (d, titulo, sub, on, clique) => {
     const card = document.createElement("div"); card.className = "vz-cartao" + (on ? " on" : "");
@@ -339,7 +344,7 @@ function valores(L) {
   return L.vals.filter(v => { if (L.usa(S.escolhida, v)) return true; const d = copia(S.escolhida); L.aplica(d, v); corrige(d, true); return L.usa(d, v); });
 }
 function montaPecas() {
-  PECAS_TL.forEach(x => x.kill()); PECAS_TL = [];
+  PECAS_TL.forEach(x => x.pause()); PECAS_TL = [];
   if (q("#criar").classList.contains("fechado")) { esquece(q("#pecas")); q("#pecas").innerHTML = ""; return; }   // recolhido: nada a desenhar
   const caixa = q("#pecas");
   if (_pecasAbertas === null) _pecasAbertas = new Set(JSON.parse(localStorage.getItem("wildtag-pecas-abertas") || '["Forma do painel","Selo","Ícone do selo"]'));
@@ -375,12 +380,12 @@ function desenhaLinha(det, L) {
       const slot = document.createElement("div"); slot.className = "slot"; cena.appendChild(slot);
       const { el, linha } = construir(d.pecas, cfgDe(d, animalExemplo()));
       slot.appendChild(el);
-      const tl = linha(); tl.pause(); tl.seek(3.2, false); PECAS_TL.push(tl);
+      const tl = linha(); tl.seek(3200); PECAS_TL.push(tl);
       return { card, cena, slot, el };
     });
   }
 }
-/* Cada miniatura custa ~45 ms (a linha do tempo do GSAP do motor). Para o clique não travar a tela, só se desenham as
+/* Cada miniatura custa ~45 ms (a linha do tempo da Anime.js do motor). Para o clique não travar a tela, só se desenham as
    que estão na tela (ou perto), aos poucos, em fatias de ~30 ms; a prévia grande muda na hora. */
 let FILA = [], FILA_RODANDO = false, OBS = null;
 function quandoVisivel(card, desenha) {

@@ -1,5 +1,5 @@
 // WildTag Studio — motor das etiquetas (copiado do Editor Trail Cam em 06/12/2026, sem o Carimbo).
-// Temas, desenhos, montagem e animação (GSAP). Usado pela tela (prévias ao vivo) e pelo render (HyperFrames).
+// Temas, desenhos, montagem e animação (Anime.js, licença MIT). Usado pela tela (prévias ao vivo) e pelo render (HyperFrames).
 // Um "tema" é a combinação de peças: forma, borda, med (selo), icone, deco, extra, tinta/spTxt e cores.
 /* =====================================================================================
    Temas. "cores" = padrão de cada tema; o usuário muda e fica guardado no navegador.
@@ -792,10 +792,77 @@ function construir(tema, cfg) {
   return { el, linha: () => linhaTema(el, cfg, cw + ext) };
 }
 
+/* Linha do tempo com a Anime.js 5 (licença MIT; troca do GSAP pedida pelo usuário em 06/12/2026).
+   `animar()` dá os mesmos 3 comandos de sempre (fromTo, to, set), com tempos em segundos, e monta tudo numa linha do
+   tempo da Anime.js parada (autoplay: false) — a tela e o HyperFrames só a posicionam (seek).
+   - curvas: power1 = Quad, power2 = Cubic, power3 = Quart; sem curva = outQuad (o padrão de antes);
+   - fromTo põe o valor de partida na hora (a etiqueta não pisca antes de começar);
+   - origem do giro/escala: em HTML vale o CSS; em SVG é calculada uma vez (caixa do desenho, em px do próprio SVG),
+     e o desenho que já tinha `transform` ganha um <g> por fora, para o giro do desenho continuar valendo. */
+const CURVAS = { "none": "linear", "power1.in": "inQuad", "power1.out": "outQuad", "power1.inOut": "inOutQuad",
+  "power2.in": "inCubic", "power2.out": "outCubic", "power2.inOut": "inOutCubic", "power3.in": "inQuart", "power3.out": "outQuart",
+  "power3.inOut": "inOutQuart", "sine.inOut": "inOutSine", "expo.in": "inExpo", "expo.out": "outExpo" };
+function curva(s) {
+  const E = anime.eases, m = /^back\.(in|out)\(([\d.]+)\)$/.exec(s || "");
+  if (m) return E[m[1] === "in" ? "inBack" : "outBack"](+m[2]);
+  return E[CURVAS[s || "power1.out"]];
+}
+const TRANSF = { x: "x", y: "y", scale: "scale", scaleX: "scaleX", scaleY: "scaleY", rotation: "rotate" };
+function origemSvg(e, origem) {
+  // ponto de origem no sistema do próprio desenho (% ou px a partir do canto da caixa, como antes) → no sistema do pai
+  const bb = e.getBBox(), [ox, oy] = (origem || "0 0").trim().split(/\s+/).map((v, i) => v.endsWith("%")
+    ? (i ? bb.y + bb.height * parseFloat(v) / 100 : bb.x + bb.width * parseFloat(v) / 100) : (i ? bb.y : bb.x) + parseFloat(v || 0));
+  const t = e.transform && e.transform.baseVal.consolidate(), m = t ? t.matrix : { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 };
+  return [m.a * ox + m.c * oy + m.e, m.b * ox + m.d * oy + m.f];
+}
+function alvoTransf(e, origem) {
+  if (!(e instanceof SVGElement)) { if (origem) e.style.transformOrigin = origem; return e; }
+  let w = e._capa || e;
+  if (!e._capa && e.hasAttribute("transform")) {
+    w = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    e.parentNode.insertBefore(w, e); w.appendChild(e); e._capa = w;
+  }
+  if (origem || !w._origem) {
+    const [px, py] = origemSvg(e, origem);
+    w.style.transformBox = "view-box"; w.style.transformOrigin = `${px}px ${py}px`; w._origem = true;
+  }
+  return w;
+}
+function animar() {
+  const tl = anime.createTimeline({ autoplay: false });
+  const lista = a => a instanceof Element ? [a] : [...a];
+  function add(alvos, de, para, pos, zero) {
+    const els = lista(alvos);
+    if (!els.length) return;
+    const origem = (de && de.transformOrigin) || para.transformOrigin;
+    const temT = Object.keys({ ...de, ...para }).some(k => k in TRANSF);
+    const alvo = temT ? els.map(e => alvoTransf(e, origem)) : els;
+    const p = {};
+    for (const k of Object.keys(para)) {
+      if (["duration", "ease", "stagger", "yoyo", "repeat", "transformOrigin"].includes(k)) continue;
+      const nome = TRANSF[k] || k;
+      p[nome] = de && k in de ? { from: de[k], to: para[k] } : para[k];
+    }
+    if (zero) { tl.set(alvo, p, pos * 1000); return; }
+    p.duration = (para.duration ?? .5) * 1000;
+    p.ease = curva(para.ease);
+    const st = para.stagger;
+    if (st) p.delay = typeof st === "number" ? anime.stagger(st * 1000) : anime.stagger(st.each * 1000, { from: st.from === "end" ? "last" : "first" });
+    if (para.repeat) { p.loop = para.repeat; p.alternate = !!para.yoyo; }
+    tl.add(alvo, p, pos * 1000);
+  }
+  return {
+    tl,
+    fromTo: (a, de, para, pos) => add(a, de, para, pos),
+    to: (a, para, pos) => add(a, null, para, pos),
+    set: (a, vals, pos) => add(a, null, vals, pos, true),
+  };
+}
+
 function linhaTema(el, cfg, larg) {
   const q = s => el.querySelectorAll(s), DUR = cfg.dur;
   const F = (DUR >= 5.5 ? 1 : Math.max(.5, Math.min(1, (DUR - 1.2) / 4.3))) / Math.max(.5, Math.min(2, cfg.vel || 1)), IN = t => t * F, OUT = t => DUR - (5.5 - t) * F;
-  const tl = gsap.timeline();
+  const tl = animar();
   // entrada: "abre" = o painel abre da esquerda (de sempre); "sobe" = a etiqueta inteira sobe de baixo, já aberta;
   // "surge" = a etiqueta inteira cresce do pequeno, já aberta. Bem diferentes entre si (pedido do usuário, 06/12/2026)
   const ENT = ["sobe", "surge"].includes(cfg.entrada) ? cfg.entrada : "abre";
@@ -849,5 +916,5 @@ function linhaTema(el, cfg, larg) {
   if (q(".dv").length) tl.to(q(".dv"), { scaleY: 0, duration: .2 * F }, OUT(4.85));
   if (ENT === "abre") tl.to(cw, { clipPath: `inset(-80px ${f1(larg + 60)}px -80px -300px)`, duration: .4 * F, ease: "expo.in" }, OUT(4.95));
   if (med) tl.to(med, { scale: 0, rotation: 90, duration: .3 * F, ease: "back.in(2)" }, OUT(5.15));
-  return tl;
+  return tl.tl;
 }

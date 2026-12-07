@@ -13,4 +13,4 @@ Making the label files (.mov with transparency, PNG, green-screen MP4) needs Wil
 Teste os temas, as cores, os tamanhos e os nomes dos seus animais. Para criar os arquivos das etiquetas, é preciso
 instalar o WildTag Studio no computador (Windows 10 e 11).
 
-Fonts: Inter and others under the SIL Open Font License · animation: GSAP · species data: iNaturalist.
+Fonts: Inter and others under the SIL Open Font License · animation: Anime.js (MIT) · species data: iNaturalist.
