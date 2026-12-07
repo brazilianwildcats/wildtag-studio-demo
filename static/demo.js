@@ -20,7 +20,7 @@ const DEMO_TXT = {
   caixa: {
     pt: "🔒 Demonstração: escolha resolução, formato e duração e veja a etiqueta animada com os seus animais na prévia. No programa instalado, o botão \"Gerar as etiquetas\" cria um arquivo por animal, pronto para o seu editor de vídeo, mostra o tempo de cada um e não refaz os que já estão prontos.",
     en: "🔒 Demo: pick resolution, format and duration and see the animated label with your animals in the preview. In the installed program, \"Make the labels\" creates one file per animal, ready for your video editor, shows how long each one took and skips the ones already done.",
-    de: "🔒 Demo: Wähle Auflösung, Format und Dauer und sieh das animierte Label mit deinen Tieren in der Vorschau. Im installierten Programm erstellt „Labels erzeugen“ eine Datei pro Tier für dein Schnittprogramm, zeigt die Dauer jeder Datei und überspringt die schon fertigen.",
+    de: "🔒 Demo: Wähle Auflösung, Format und Dauer und sieh das animierte Label mit deinen Tieren in der Vorschau. Im installierten Programm erstellt „Labels erstellen“ eine Datei pro Tier für dein Schnittprogramm, zeigt die Dauer jeder Datei und überspringt die schon fertigen.",
     es: "🔒 Demo: elige resolución, formato y duración y mira la etiqueta animada con tus animales en la vista previa. En el programa instalado, \"Generar las etiquetas\" crea un archivo por animal, listo para tu editor de video, muestra cuánto tardó cada uno y no rehace los que ya están listos.",
   },
   salvo: {
