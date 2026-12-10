@@ -143,7 +143,7 @@ const DEMO_BAIXAR = "https://github.com/brazilianwildcats/wildtag-studio-beta";
 function demoTela() {
   const faixa = document.createElement("div");
   faixa.className = "demo-faixa";
-  faixa.innerHTML = `<span class="demo-selo">DEMO</span><span class="demo-txt"></span><a class="btn peq demo-baixar" href="${DEMO_BAIXAR}" target="_blank" rel="noopener"></a>`;
+  faixa.innerHTML = `<span class="demo-selo">DEMO</span><span class="demo-txt"></span><a class="btn prim demo-baixar" href="${DEMO_BAIXAR}" target="_blank" rel="noopener"></a>`;
   faixa.querySelector(".demo-txt").textContent = dt("faixa");
   faixa.querySelector(".demo-baixar").textContent = dt("baixar");
   document.body.prepend(faixa);
