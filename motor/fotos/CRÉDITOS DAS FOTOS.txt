@@ -1,0 +1,41 @@
+WildTag Studio — fotos usadas nos selos dos temas de Saarland (Sarre), Alemanha
+=============================================================================
+
+Todas vêm do Wikimedia Commons. Cada arquivo desta pasta é um RECORTE QUADRADO da foto original,
+reduzido para 720 × 720 px (modificação: recorte e redimensionamento; nas duas lontras, o fundo também foi
+estendido em volta do rosto para o animal ficar mais afastado no selo — nenhuma alteração no animal).
+All photos come from Wikimedia Commons. Each file in this folder is a SQUARE CROP of the original
+photo, resized to 720 × 720 px (changes: crop and resize; on the two otters the background was also
+extended around the head so the animal sits farther back in the badge — the animal itself is unchanged).
+
+lontra-europeia-1.jpg  (Eurasian otter, Lutra lutra)
+  Original: "Again photographers - Flickr - JanStreetphotographer.jpg" (4269 × 3538)
+  Autor / Author: Jan Vlugt (Lisse, Netherlands)
+  Licença / License: Public domain
+  https://commons.wikimedia.org/wiki/File:Again_photographers_-_Flickr_-_JanStreetphotographer.jpg
+
+lontra-europeia-2.jpg  (Eurasian otter, Lutra lutra)
+  Original: "'Jake' (8688555281).jpg" (4000 × 2528)
+  Autor / Author: Peter Trimming (Croydon, England)
+  Licença / License: CC BY 2.0 — https://creativecommons.org/licenses/by/2.0/
+  https://commons.wikimedia.org/wiki/File:%27Jake%27_(8688555281).jpg
+
+saarschleife.jpg  (Saarschleife, seen from the Cloef viewpoint, Orscholz)
+  Original: "Saarschleife-vom Aussichtspunkt Cloef bei Orscholz-10-2013-gje.jpg" (5184 × 3456)
+  Autor / Author: Gerd Eichmann
+  Licença / License: CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
+  https://commons.wikimedia.org/wiki/File:Saarschleife-vom_Aussichtspunkt_Cloef_bei_Orscholz-10-2013-gje.jpg
+
+bostalsee.jpg  (Bostalsee, aerial view)
+  Original: "Luftbild Bostalsee 09.JPG" (4368 × 2912)
+  Autor / Author: Tourist-Information Sankt Wendeler Land
+  Licença / License: CC BY-SA 3.0 DE — https://creativecommons.org/licenses/by-sa/3.0/de/
+  O recorte bostalsee.jpg é distribuído com a mesma licença (CC BY-SA 3.0 DE).
+  The crop bostalsee.jpg is shared under the same license (CC BY-SA 3.0 DE).
+  https://commons.wikimedia.org/wiki/File:Luftbild_Bostalsee_09.JPG
+
+voelklinger-huette.jpg  (Völklinger Hütte, blast furnaces — UNESCO World Heritage Site)
+  Original: "Völklingen Hochöfen.jpg" (3648 × 2736)
+  Autor / Author: Xocolatl (Wikimedia Commons)
+  Licença / License: Public domain
+  https://commons.wikimedia.org/wiki/File:V%C3%B6lklingen_Hoch%C3%B6fen.jpg

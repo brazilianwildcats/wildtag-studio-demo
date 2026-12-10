@@ -13,7 +13,7 @@ const S = {
 const PUMA = { pt: "Onça-parda", en: "Puma", de: "Puma", es: "Puma" };
 const MANTER = ["estilo", "posicao", "escala", "vel", "iucn", "iucnCor", "barra", "mostrarSp"];   // ao trocar de tema, isso continua
 const GRUPOS = [["Natureza", "Natureza"], ["Câmera de trilha", "Câmera de trilha"], ["Minimalistas (de autoria)", "Minimalistas"],
-  ["Expedição na floresta", "Expedição"], ["meus", "Meus temas"]];
+  ["Expedição na floresta", "Expedição"], ["Saarland (Sarre), Alemanha", "Saarland"], ["meus", "Meus temas"]];
 
 /* ------------------------------------------------------------------ servidor e avisos */
 async function api_servidor(caminho, corpo) {
@@ -39,12 +39,15 @@ const NOMES = {
   icone: { bussola: "Bússola", folha: "Folha", onda: "Onda", sol: "Sol", flor: "Flor", bandeira: "Bandeira", lupa: "Lupa",
     lanterna: "Lanterna", barraca: "Barraca", remo: "Remo", remos: "Dois remos", rede: "Rede", mosquetao: "Mosquetão", mira: "Mira",
     camera: "Câmera", led: "LED", pir: "Sensor de movimento", sd: "Cartão SD", lua: "Lua", binoculo: "Binóculo", pino: "Pino de mapa",
-    termometro: "Termômetro", fivela: "Fivela" },
+    termometro: "Termômetro", fivela: "Fivela",
+    lontra1: "Lontra-europeia (foto, de frente)", lontra2: "Lontra-europeia (foto, três quartos)", saarschleife: "Saarschleife (foto)",
+    bostalsee: "Bostalsee (foto)", voelklingen: "Völklinger Hütte (foto)" },
   deco: { nenhuma: "Nenhum", palmeira: "Palmeira", samambaia: "Samambaia", planta: "Planta", lirio: "Lírio", savana: "Savana", rio: "Rio",
     folhas: "Folhas", seca: "Árvores secas", lago: "Lago", faixas: "Faixas", prensada: "Folha prensada", lanterna: "Facho de lanterna",
     acampamento: "Acampamento", canoa: "Canoa", rede: "Rede na mata", corda: "Corda", visor: "Visor da câmera", tarja: "Tarja de dados",
     leds: "LEDs", pir: "Zonas do sensor", camuflagem: "Camuflagem", sd: "Contatos do cartão", correia: "Correia na árvore",
-    noturna: "Visão noturna", binoculo: "Vista do binóculo", mapa: "Curvas de nível" },
+    noturna: "Visão noturna", binoculo: "Vista do binóculo", mapa: "Curvas de nível",
+    ondas: "Ondas na água", juncos: "Juncos", saarschleife: "Meandro do rio", bostalsee: "Lago e veleiro", huette: "Altos-fornos" },
   extra: { "": "Nenhum", chevrons: "Setas na ponta", cantos: "Cantos de visor", risco: "Risco embaixo", sublinhado: "Sublinhado",
     barra: "Barra e ponto", pautas: "Pautas de caderno", listras: "Listras", barbante: "Barbante" },
   selo: { "circle|solid": "Cheio", "circle|dark": "Escuro com aro", "hex|dark": "Hexágono", "circle|anel": "Só o aro",
@@ -783,10 +786,12 @@ async function inicia() {
     if (GRUPOS.some(([v]) => v === ss.filtro)) S.filtro = ss.filtro;
     if (ss.escolhida && ss.escolhida.pecas) S.escolhida = ss.escolhida;
   }
-  if (!S.escolhida) {   // começa no Mapa da trilha minimalista (o mesmo visual inicial do Editor para os beta testers)
-    S.escolhida = deBase("mapa"); S.escolhida.ajustes.estilo = "mini";
+  if (!S.escolhida) {   // começa no Mapa da trilha (o mesmo visual inicial do Editor para os beta testers)
+    S.escolhida = deBase("mapa");
     S.filtro = "Câmera de trilha"; S.nomeAuto = true; q("#nome-tema").value = nomeTema(TEMAS.find(x => x.id === "mapa"));
   }
+  // o programa sempre abre com o tamanho COMPLETO (pedido do usuário, 10/12/2026); a pessoa troca para minimalista se quiser
+  S.escolhida.ajustes.estilo = "completo";
   try {
     S.animais = JSON.parse(localStorage.getItem("wildtag-animais") || "[]");
   } catch (e) { S.animais = []; }

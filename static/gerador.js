@@ -109,7 +109,7 @@ const PECAS = {
   fontesSci: ["Inter SBI", "Inter BI", "DejaVu Serif I", "DejaVu Sans I", "STIX I"],
   entradas: ["abre", "sobe", "surge"],
 };
-const ICONES_LISTA = () => Object.keys(ICONES);
+const ICONES_LISTA = () => Object.keys(ICONES).filter(k => !ICONES[k].cena);   // selos com foto (Saarland) ficam fora do sorteio
 const DECOS_LISTA = () => Object.keys(DECO);
 
 /* ------------------------------------------------------------------ utilidades */

@@ -99,6 +99,25 @@ const TEMAS = [
   { id: "corda", nome: "30 · Corda e mosquetão", sub: "equipamento de trilha", forma: "chevron", borda: "acc",
     med: { forma: "circle", estilo: "dark" }, icone: "mosquetao", deco: "corda", rot2: "Corda",
     cores: { acc: "#f2b51d", acc2: "#d9482b", panel: "#0b0a0a", alpha: 0.9 } },
+  // ---- Saarland (Sarre), Alemanha (09/12/2026, pedido do usuário): rios, florestas e a lontra-europeia ----
+  // O selo destes temas é uma cena pintada (CENAS), não um ícone de uma cor; a animação é a mesma dos outros temas.
+  // Saarland (Sarre), Alemanha — refeito em 10/12/2026 com FOTOS REAIS no selo (Wikimedia Commons; créditos em
+  // motor\fotos\CRÉDITOS DAS FOTOS.txt): 2 lontras-europeias diferentes e 3 pontos turísticos; painel mais curto (DECO.dv)
+  { id: "saar-lontra", grupo: "Saarland (Sarre), Alemanha", nome: "31 · Lontra-europeia", sub: "foto real do rosto e ondas na água",
+    forma: "pill", borda: "acc2", med: { forma: "circle", estilo: "dark" }, icone: "lontra1", deco: "ondas", rot2: "Água e borda",
+    cores: { acc: "#d9a93f", acc2: "#1f9aa8", panel: "#061113", alpha: 0.9 } },
+  { id: "saar-lontra-margem", nome: "32 · Lontra na margem", sub: "outra lontra, de três quartos, e juncos",
+    forma: "pill", borda: "acc2", med: { forma: "circle", estilo: "dark" }, icone: "lontra2", deco: "juncos", rot2: "Juncos e borda",
+    cores: { acc: "#d9a93f", acc2: "#86a33c", panel: "#0c0f07", alpha: 0.9 } },
+  { id: "saar-saarschleife", nome: "33 · Saarschleife", sub: "a curva do rio Sarre vista do mirante Cloef",
+    forma: "chevron", borda: "acc2", med: { forma: "circle", estilo: "dark" }, icone: "saarschleife", deco: "saarschleife", rot2: "Rio e borda",
+    cores: { acc: "#d9a93f", acc2: "#3f9a55", panel: "#07100a", alpha: 0.9 } },
+  { id: "saar-bostalsee", nome: "34 · Bostalsee", sub: "o lago entre as matas do norte do Sarre",
+    forma: "pill", borda: "acc2", med: { forma: "circle", estilo: "dark" }, icone: "bostalsee", deco: "bostalsee", rot2: "Lago e borda",
+    cores: { acc: "#d9a93f", acc2: "#2f8fc8", panel: "#061019", alpha: 0.9 } },
+  { id: "saar-huette", nome: "35 · Völklinger Hütte", sub: "altos-fornos da siderúrgica, patrimônio da UNESCO",
+    forma: "hex", borda: "acc2", med: { forma: "hex", estilo: "dark" }, icone: "voelklingen", deco: "huette", rot2: "Altos-fornos e borda",
+    cores: { acc: "#d9a93f", acc2: "#c4642c", panel: "#120a06", alpha: 0.9 } },
 ];
 TEMAS.find((x) => x.id === "bussola-palmeira").grupo = "Natureza";   // o 1º tema novo abre o grupo (sem o Carimbo, no pacote, ele é o TEMAS[0])
 const PALETAS = [
@@ -332,6 +351,45 @@ const ICONES = {
 };
 
 /* ---------------- decoração da direita (zona X0..X1, altura H) ---------------- */
+/* ---------------- cenas do selo (Saarland, 09/12/2026) ----------------
+   Paisagem pintada que preenche o selo inteiro (recortada no círculo ou no hexágono), desenhada numa caixa de ±80.
+   Partes com class="ic" (olhos, focinho, sol, castelo…) e "icl" (bigodes, reflexos) entram com a mesma animação dos
+   ícones de sempre; o selo inteiro gira e cresce como nos outros temas. Cores próprias da natureza; o aro usa as do tema. */
+// Selos com FOTO real (Saarland, 10/12/2026): recortes quadrados de 720 px das fotos do Wikimedia Commons (licenças e
+// autores em motor\fotos\CRÉDITOS DAS FOTOS.txt). Pré-carregadas: o render espera por elas antes do 1º quadro.
+const MOTOR_URL = (document.currentScript && document.currentScript.src || "").replace(/[^/]*$/, "");
+const FOTOS = { lontra1: "lontra-europeia-1.jpg", lontra2: "lontra-europeia-2.jpg", saarschleife: "saarschleife.jpg",
+  bostalsee: "bostalsee.jpg", voelklingen: "voelklinger-huette.jpg" };
+for (const k in FOTOS) FOTOS[k] = MOTOR_URL + "fotos/" + FOTOS[k];
+const FOTOS_PRONTAS = Promise.all(Object.values(FOTOS).map(u => new Promise(ok => {
+  if (typeof Image === "undefined") return ok();
+  const im = new Image(); im.onload = im.onerror = () => ok(); im.src = u;
+})));
+// foto + vinheta suave na borda (separa a foto do aro) + faixa de luz que atravessa o selo uma vez (classe .luz);
+// a foto (classe .foto) entra com uma aproximação lenta — nada deforma o rosto do animal
+function cenaFoto(k) {
+  return `<defs><radialGradient id="ID-vin" cx=".5" cy=".5" r=".5"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></radialGradient>`
+    + `<linearGradient id="ID-luz" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>`
+    + `<rect x="-90" y="-90" width="180" height="180" fill="#0d110e"/>`
+    + `<image class="foto" href="${FOTOS[k]}" x="-80" y="-80" width="160" height="160" preserveAspectRatio="xMidYMid slice"/>`
+    + `<rect x="-90" y="-90" width="180" height="180" fill="url(#ID-vin)"/>`
+    + `<g transform="rotate(18)"><rect class="luz" x="-150" y="-110" width="56" height="220" fill="url(#ID-luz)"/></g>`;
+}
+const CENAS = {};
+for (const k in FOTOS) CENAS[k] = () => cenaFoto(k);
+// peças de Saarland de antes (desenhos de 09/12/2026) → as de agora, para tema salvo com elas continuar abrindo
+const SAAR_ANTIGAS = { icone: { lontra: "lontra1", lontraAgua: "lontra2", taboa: "lontra2", castelo: "saarschleife", poente: "bostalsee" },
+  deco: { taboa: "juncos", correnteza: "ondas", carvalho: "saarschleife", respingo: "ondas", poente: "bostalsee" } };
+// as cenas entram na lista de ícones do selo (Personalize peça por peça), marcadas com .cena
+for (const k in CENAS) ICONES[k] = Object.assign(() => "", { cena: CENAS[k] });
+
+// curvas de nível bem discretas atrás dos desenhos de Saarland (textura de mapa de trilha)
+function curvasNivel(X1, H, c) {
+  let s = `<g class="dz" data-k="fade" fill="none" stroke="${c.acc2}" stroke-opacity=".17" stroke-width="1">`;
+  const cx = X1 - 46, cy = H * .3;
+  for (let i = 0; i < 6; i++) { const rr = 16 + i * 17; s += `<ellipse cx="${cx}" cy="${f1(cy)}" rx="${f1(rr * 1.45)}" ry="${f1(rr * .78)}" transform="rotate(-14 ${cx} ${f1(cy)})"/>`; }
+  return s + `</g>`;
+}
 const DECO = {
   palmeira(X0, X1, H, c, R) {
     const esc = mix(c.acc2, "#000000", .38), cla = mix(c.acc2, "#ffffff", .12);
@@ -622,6 +680,93 @@ const DECO = {
     s += `<g class="dz" data-k="fade"><path d="M${X1 - 52},44 L${X1 - 44},20 L${X1 - 36},44 L${X1 - 44},38Z" fill="${c.acc}"/><text x="${X1 - 44}" y="64" text-anchor="middle" font-family="Inter SB" font-size="16" fill="${c.acc}">N</text></g>`;
     return s;
   },
+  // ---------------- Saarland (Sarre), Alemanha (09/12/2026) ----------------
+  // ---- Saarland (10/12/2026): desenhos curtos (dv 124) com curvas de nível discretas ao fundo ----
+  ondas(X0, X1, H, c, R) {
+    const cx = X1 - 54, cy = H * .64, cla = mix(c.acc2, "#ffffff", .4);
+    let s = curvasNivel(X1, H, c);
+    s += `<g class="dz" data-k="draw">`;
+    [[14, 5], [28, 10], [44, 15.5], [62, 22], [82, 29]].forEach(([rx, ry], i) => {
+      s += `<ellipse class="dl" pathLength="1" cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="${i % 2 ? c.acc2 : cla}" stroke-width="${f1(2.8 - i * .4)}" stroke-opacity="${f1(1 - i * .16)}"/>`;
+    });
+    s += `</g><g class="dz" data-k="rise">`;
+    [[-8, -26, 4.2], [6, -46, 3.2], [-12, -64, 2.5], [2, -80, 1.9]].forEach(([dx, dy, rr]) => { s += `<circle cx="${cx + dx}" cy="${f1(cy + dy)}" r="${rr}" fill="${rgba(c.acc2, .25)}" stroke="${cla}" stroke-width="1.3"/>`; });
+    return s + `</g>`;
+  },
+  juncos(X0, X1, H, c, R) {
+    const esc = mix(c.acc2, "#000000", .38), cla = mix(c.acc2, "#ffffff", .22);
+    const lam = (x, h, b, w, cor) => `<path d="M${x - w},${H + 4} Q${f1(x + b * .35)},${f1(H - h * .55)} ${f1(x + b)},${f1(H - h)} Q${f1(x + b * .35 + w * .5)},${f1(H - h * .5)} ${x + w},${H + 4}Z" fill="${cor}"/>`;
+    let s = curvasNivel(X1, H, c);
+    s += `<g class="dz" data-k="sway">` + lam(X1 - 104, 62, -16, 4, esc) + lam(X1 - 88, 100, -8, 4.5, c.acc2) + lam(X1 - 72, 132, 6, 5, cla)
+      + lam(X1 - 58, 94, 16, 4, esc) + lam(X1 - 44, 120, 24, 4.5, c.acc2) + lam(X1 - 30, 80, 30, 3.5, cla) + lam(X1 - 18, 104, 36, 3.5, esc) + `</g>`;
+    s += `<g class="dz" data-k="draw"><path class="dl" pathLength="1" d="M${X1 - 134},${H - 14} C${X1 - 104},${H - 22} ${X1 - 64},${H - 8} ${X1 - 8},${H - 18}" stroke="${cla}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`
+      + `<path class="dl" pathLength="1" d="M${X1 - 116},${H - 5} C${X1 - 86},${H - 11} ${X1 - 52},${H - 1} ${X1 - 12},${H - 7}" stroke="${c.acc2}" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-opacity=".7"/></g>`;
+    return s;
+  },
+  saarschleife(X0, X1, H, c, R) {
+    // a Saarschleife como se vê do mirante Cloef: o rio desce pela esquerda vindo do fundo, passa largo na frente e
+    // volta para o fundo pela direita, contornando a colina redonda coberta de floresta; serras de mata atrás
+    const cx = X1 - 76, rio = "#9dd0de", agua = mix(rio, "#1d4f63", .45);
+    let s = `<defs><linearGradient id="ID-colina" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${mix(c.acc2, "#ffffff", .14)}"/><stop offset="1" stop-color="${mix(c.acc2, "#000000", .4)}"/></linearGradient></defs>`;
+    s += curvasNivel(X1, H, c);
+    const copas = (x0, x1, yb, h, n) => {   // contorno de copas de árvores numa colina (bossas pequenas)
+      let d = `M${x0},${yb}`;
+      for (let i = 1; i <= n; i++) { const t = i / n, x = x0 + (x1 - x0) * t, y = yb - Math.sin(Math.PI * t) * h; d += ` Q${f1(x - (x1 - x0) / n / 2)},${f1(y - 7)} ${f1(x)},${f1(y)}`; }
+      return d;
+    };
+    s += `<g class="dz" data-k="fade"><path d="${copas(cx - 120, cx + 120, H - 92, 20, 16)} V${H} H${cx - 120}Z" fill="${mix(c.acc2, c.panel, .62)}"/></g>`;
+    // rio (contorno escuro + água + reflexo); a faixa contorna a colina
+    const laco = `M${cx - 22},${H - 78} C${cx - 60},${H - 92} ${cx - 92},${H - 66} ${cx - 84},${H - 42} C${cx - 74},${H - 14} ${cx + 74},${H - 14} ${cx + 86},${H - 44} C${cx + 94},${H - 68} ${cx + 62},${H - 90} ${cx + 24},${H - 80}`,
+      frente = `M${cx - 80},${H - 36} C${cx - 62},${H - 14} ${cx + 62},${H - 14} ${cx + 82},${H - 38}`;
+    s += `<g class="dz" data-k="draw"><path class="dl" pathLength="1" d="${laco}" stroke="${agua}" stroke-width="13" fill="none" stroke-linecap="round"/>`
+      + `<path class="dl" pathLength="1" d="${frente}" stroke="${agua}" stroke-width="19" fill="none" stroke-linecap="round"/>`
+      + `<path class="dl" pathLength="1" d="${laco}" stroke="${rio}" stroke-width="8" fill="none" stroke-linecap="round"/>`
+      + `<path class="dl" pathLength="1" d="${frente}" stroke="${rio}" stroke-width="13" fill="none" stroke-linecap="round"/>`
+      + `<path class="dl" pathLength="1" d="${laco}" stroke="#ffffff" stroke-opacity=".7" stroke-width="1.3" fill="none" transform="translate(0,2)"/></g>`;
+    // a colina de floresta dentro da curva, com copas
+    s += `<g class="dz" data-k="rise"><path d="${copas(cx - 70, cx + 72, H - 40, 62, 12)} C${cx + 50},${H - 30} ${cx - 50},${H - 30} ${cx - 70},${H - 40}Z" fill="url(#ID-colina)"/>`;
+    for (let i = 0; i < 22; i++) { const t = R(), x = cx - 56 + t * 112, y = H - 44 - R() * 50 * Math.sin(Math.PI * t); s += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(2.6 + R() * 2.2)}" fill="${mix(c.acc2, "#000000", .3 + R() * .15)}" opacity=".55"/>`; }
+    // margem da frente (onde fica o mirante), mata escura
+    s += `</g><g class="dz" data-k="rise"><path d="${copas(cx - 130, cx + 130, H - 4, 16, 20)} V${H + 6} H${cx - 130}Z" fill="${mix(c.acc2, "#000000", .55)}"/></g>`;
+    return s;
+  },
+  bostalsee(X0, X1, H, c, R) {
+    // o lago entre colinas de mata, com um veleiro (o Bostalsee é conhecido pela vela)
+    const cx = X1 - 62, lago = mix(c.acc2, "#ffffff", .15);
+    let s = `<defs><linearGradient id="ID-lago" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${lago}"/><stop offset="1" stop-color="${mix(c.acc2, "#000000", .45)}"/></linearGradient></defs>`;
+    s += curvasNivel(X1, H, c);
+    s += `<g class="dz" data-k="rise"><path d="M${cx - 100},${H - 56} C${cx - 70},${H - 88} ${cx - 34},${H - 80} ${cx - 8},${H - 70} C${cx + 24},${H - 96} ${cx + 66},${H - 90} ${cx + 100},${H - 62} V${H - 40} H${cx - 100}Z" fill="${mix("#3f7a3a", c.panel, .35)}"/></g>`;
+    s += `<g class="dz" data-k="fade"><path d="M${cx - 96},${H - 50} C${cx - 50},${H - 62} ${cx + 40},${H - 64} ${cx + 98},${H - 50} C${cx + 70},${H - 22} ${cx - 60},${H - 18} ${cx - 96},${H - 50}Z" fill="url(#ID-lago)"/></g>`;
+    s += `<g class="dz" data-k="rise"><path d="M${cx + 6},${H - 48} L${cx + 6},${H - 96} L${cx + 30},${H - 52}Z" fill="#f4f1e6"/><path d="M${cx + 2},${H - 50} L${cx + 2},${H - 84} L${cx - 14},${H - 52}Z" fill="#dcd6c4"/>`
+      + `<path d="M${cx - 16},${H - 46} H${cx + 34} L${cx + 26},${H - 40} H${cx - 10}Z" fill="${c.acc}"/></g>`;
+    s += `<g class="dz" data-k="draw">` + [[-70, -40, 30], [-24, -32, 40], [30, -38, 34], [-50, -26, 24]].map(([dx, dy, w]) => `<path class="dl" pathLength="1" d="M${cx + dx},${H + dy} h${w}" stroke="#e6f4fb" stroke-opacity=".7" stroke-width="1.8" stroke-linecap="round"/>`).join("") + `</g>`;
+    return s;
+  },
+  huette(X0, X1, H, c, R) {
+    // perfil dos altos-fornos da Völklinger Hütte: a fileira de fornos com cúpula, a chaminé alta, a passarela treliçada
+    // que liga os fornos lá em cima e a ponte inclinada que subia o minério
+    const fe = mix(c.acc2, "#000000", .3), ferr = mix(c.acc2, "#000000", .62), lu = mix(c.acc2, "#ffffff", .2);
+    let s = `<defs><linearGradient id="ID-ferro" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="${ferr}"/><stop offset=".4" stop-color="${lu}"/><stop offset=".6" stop-color="${c.acc2}"/><stop offset="1" stop-color="${ferr}"/></linearGradient></defs>`;
+    s += curvasNivel(X1, H, c);
+    const torre = (x, w, top) => `<rect x="${x}" y="${top}" width="${w}" height="${H - top}" fill="url(#ID-ferro)"/>`
+      + `<path d="M${x + 1},${top + 1} C${x + 1},${f1(top - w * .62)} ${x + w - 1},${f1(top - w * .62)} ${x + w - 1},${top + 1}Z" fill="${fe}"/>`
+      + `<rect x="${x - 4}" y="${top + 1}" width="${w + 8}" height="4" fill="${ferr}"/>`
+      + `<rect x="${f1(x + w / 2 - 2)}" y="${f1(top - w * .62 - 7)}" width="4" height="8" fill="${ferr}"/>`
+      + [16, 34, 52, 70].map(d => `<path d="M${x},${top + d} h${w}" stroke="${ferr}" stroke-width="1.4"/>`).join("");
+    const T = [[X1 - 128, 22, H - 84], [X1 - 96, 26, H - 98], [X1 - 60, 24, H - 90]];
+    s += `<g class="dz" data-k="rise"><rect x="${X1 - 150}" y="${H - 138}" width="7" height="138" fill="${fe}"/><rect x="${X1 - 152}" y="${H - 140}" width="11" height="4" fill="${ferr}"/>`
+      + T.map(([x, w, t]) => torre(x, w, t)).join("")
+      + `<path d="M${X1 - 70},${H - 70} C${X1 - 82},${H - 60} ${X1 - 84},${H - 40} ${X1 - 84},${H}" stroke="${fe}" stroke-width="6" fill="none"/></g>`;
+    // passarela treliçada no alto (liga os fornos) e ponte inclinada à direita
+    const y1 = H - 112, y2 = H - 102, xa = X1 - 136, xb = X1 - 24;
+    let tr = `M${xa},${y1} H${xb} M${xa},${y2} H${xb}`;
+    for (let x = xa; x < xb; x += 12) tr += ` M${x},${y2} L${x + 6},${y1} L${x + 12},${y2}`;
+    let br = `M${X1 - 36},${H - 98} L${X1 + 14},${H - 8} M${X1 - 26},${H - 104} L${X1 + 24},${H - 14}`;
+    for (let i = 1; i < 7; i++) { const t = i / 7; br += ` M${f1(X1 - 36 + 50 * t)},${f1(H - 98 + 90 * t)} L${f1(X1 - 26 + 50 * t)},${f1(H - 104 + 90 * t)}`; }
+    s += `<g class="dz" data-k="draw"><path class="dl" pathLength="1" d="${tr}" stroke="${c.acc}" stroke-opacity=".85" stroke-width="1.5" fill="none"/>`
+      + `<path class="dl" pathLength="1" d="${br}" stroke="${lu}" stroke-width="1.8" fill="none"/></g>`;
+    return s;
+  },
 };
 
 /* ---------------- contorno do painel (k = escala do tamanho) ---------------- */
@@ -645,12 +790,15 @@ const hexD = r => { let d = ""; for (let i = 0; i < 6; i++) { const a = i * Math
 /* ================= etiqueta de um tema novo =================
    Dois tamanhos: "mini" (padrão, 04/12/2026: discreta, ~metade da altura) e "completo" (o desenho grande).
    A decoração da direita é desenhada numa caixa virtual de 300 × 156 e reduzida pela escala k. */
+for (const k of ["ondas", "juncos", "saarschleife", "bostalsee", "huette"]) DECO[k].dv = 124;   // Saarland: painel mais curto
 const TAMANHOS = {
   mini:     { D: 84,  H: 78,  nm: 40, nmLH: 46, sci: 22, sciLH: 28, chip: 12.5, ls: 1.8, tab: 24, bw: 2.5 },
   completo: { D: 164, H: 156, nm: 56, nmLH: 62, sci: 31, sciLH: 38, chip: 17,   ls: 2.5, tab: 0,  bw: 4 },
 };
 let UID = 0;
 function construir(tema, cfg) {
+  if (SAAR_ANTIGAS.icone[tema.icone] || SAAR_ANTIGAS.deco[tema.deco])
+    tema = { ...tema, icone: SAAR_ANTIGAS.icone[tema.icone] || tema.icone, deco: SAAR_ANTIGAS.deco[tema.deco] || tema.deco };
   const id = "t" + (++UID), c = { acc: cfg.acc, acc2: cfg.acc2, panel: cfg.panel };
   const Z = TAMANHOS[cfg.estilo] || TAMANHOS.mini, mini = Z === TAMANHOS.mini;
   const m = tema.med, semMed = m.estilo === "nenhum";
@@ -661,7 +809,7 @@ function construir(tema, cfg) {
   const wTxt = Math.max(medir(cfg.nome, `${Z.nm}px "${FN}"`), medir(cfg.sci, `${Z.sci}px "${FS}"`) + 10);
   const tw = mini ? wTxt : Math.max(wTxt, wChips);
   const endW = { chevron: H * .32, hex: H * .32, round: H * .5, wave: H * .5, brush: 30 * k, pill: 22 * k, rect: 10 * k, sd: 14 * k, fita: H * .3, tag: 12 * k, none: 0 }[tema.forma];
-  const DV = 200, temDeco = tema.deco !== "nenhuma", decoW = temDeco ? DV * k : 0;   // 04/12/2026: 300 -> 200 (etiqueta mais curta)
+  const temDeco = tema.deco !== "nenhuma", DV = (temDeco && DECO[tema.deco].dv) || 200, decoW = temDeco ? DV * k : 0;   // 04/12/2026: 300 -> 200 (etiqueta mais curta)
   const textX = semMed ? (tema.forma === "tag" ? 34 * k + 12 : (tema.extra === "barra" ? 20 : 4)) : RM + (mini ? 20 : 30);
   const X0 = textX + tw + (temDeco ? 22 * k : 22 * k), cw = X0 + decoW + endW;
   const ext = tema.extra === "chevrons" ? 76 * k : 0;
@@ -747,8 +895,15 @@ function construir(tema, cfg) {
         md += folha(Math.cos(rad) * (RM - 12 * kr), Math.sin(rad) * (RM - 12 * kr), a, L * kr, 15 * kr, cor, "mdl");
       });
     }
-    const fundoMed = rgba(c.panel, .96), sw = Math.max(2.4, 5 * kr);
-    if (m.estilo === "solid") {
+    const fundoMed = rgba(c.panel, .96), sw = Math.max(2.4, 5 * kr), cena = ICONES[tema.icone] && ICONES[tema.icone].cena;
+    if (cena) {
+      // cena pintada (Saarland): preenche o selo, recortada na forma dele; aro na cor da borda do tema
+      const aro = tema.borda === "acc2" ? c.acc2 : c.acc;
+      md += `${forma(RM)} fill="${fundoMed}"/>`;
+      md += `<g clip-path="url(#${id}-mc)"><g class="mdi" transform="scale(${f1(RM / 80 * 100) / 100})">${cena().replaceAll("ID-", `${id}-`)}</g></g>`;
+      md += `${forma(RM - 3 * kr)} fill="none" stroke="${aro}" stroke-width="${f1(sw * 1.15)}"/>${forma(RM - 8.5 * kr)} fill="none" stroke="${c.acc}" stroke-width="${f1(Math.max(1, 1.6 * kr))}"/>`
+        + `${forma(RM + .5)} fill="none" stroke="rgba(0,0,0,.85)" stroke-width="${f1(Math.max(1, 1.5 * kr))}"/>`;
+    } else if (m.estilo === "solid") {
       md += `${forma(RM)} fill="${c.acc}" stroke="rgba(8,10,9,.9)" stroke-width="${f1(Math.max(2, 3 * kr))}"/>${forma(RM - 9 * kr)} fill="none" stroke="#0c100e" stroke-width="${f1(Math.max(1.6, 3 * kr))}"/>`;
       md += `<g class="mdi" transform="scale(${f1(RM / 76 * 100) / 100})">${iconeSelo(tema, cfg, "#0c100e", c.acc)}</g>`;
     } else if (m.estilo === "anel") {
@@ -876,6 +1031,13 @@ function linhaTema(el, cfg, larg) {
   if (q(".mdl").length) tl.fromTo(q(".mdl"), { scale: 0, opacity: 0, transformOrigin: "0% 50%" }, { scale: 1, opacity: 1, duration: .45 * F, ease: "back.out(2)", stagger: .05 * F }, IN(.45));
   q(".icl").forEach(p => { p.style.strokeDasharray = "1 1"; });
   tl.fromTo(q(".icl"), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: .6 * F, ease: "power2.inOut", stagger: .025 * F }, IN(.35));
+  // selo com foto: a foto entra com uma aproximação lenta e continua chegando bem devagar (profundidade);
+  // uma faixa de luz atravessa o selo logo depois da entrada (iluminação). Sem deformar a foto.
+  if (q(".foto").length) {
+    tl.fromTo(q(".foto"), { scale: 1.22, transformOrigin: "50% 50%" }, { scale: 1.04, duration: .9 * F, ease: "power3.out" }, IN(.1));
+    if (DUR >= 3) tl.to(q(".foto"), { scale: 1, duration: Math.max(.5, OUT(5.1) - IN(1)), ease: "sine.inOut" }, IN(1));
+  }
+  if (q(".luz").length) tl.fromTo(q(".luz"), { x: 0, opacity: 1 }, { x: 250, opacity: 1, duration: .95 * F, ease: "power2.inOut" }, IN(.7));
   tl.fromTo(q(".ic"), { scale: 0, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: .25 * F, ease: "back.out(3)", stagger: .04 * F }, IN(.4));
   // painel abre da esquerda para a direita
   const cw = el.querySelector(".cw");

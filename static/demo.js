@@ -10,7 +10,8 @@ const DEMO_TXT = {
     de: "Das ist eine Demo: Probiere Themen, Farben, Größen und die Namen deiner Tiere nach Belieben aus. Um die Label-Dateien zu erstellen, installiere WildTag Studio auf deinem Computer.",
     es: "Esta es una demostración: prueba como quieras los temas, los colores, los tamaños y los nombres de tus animales. Para crear los archivos de las etiquetas, instala WildTag Studio en tu computadora.",
   },
-  baixar: { pt: "Baixar o WildTag Studio · em breve", en: "Download WildTag Studio · coming soon", de: "WildTag Studio herunterladen · bald verfügbar", es: "Descargar WildTag Studio · muy pronto" },
+  // botão do alto: leva ao repositório público da versão beta, com o instalador (liberado pelo usuário em 10/12/2026)
+  baixar: { pt: "⬇ Baixar o WildTag Studio (beta) no GitHub", en: "⬇ Download WildTag Studio (beta) on GitHub", de: "⬇ WildTag Studio (Beta) auf GitHub herunterladen", es: "⬇ Descargar WildTag Studio (beta) en GitHub" },
   gerar: {
     pt: "Na demonstração dá para ver e testar tudo, mas gerar os arquivos (.mov com transparência, PNG ou MP4 com fundo verde) precisa do WildTag Studio instalado no computador (Windows 10 e 11).",
     en: "In the demo you can see and try everything, but making the files (.mov with transparency, PNG or green-screen MP4) needs WildTag Studio installed on your computer (Windows 10 and 11).",
@@ -138,10 +139,11 @@ async function api(caminho, corpo) {
 }
 
 /* ---------------------------------------------------------------- a tela da demo: faixa e o que fica desligado */
+const DEMO_BAIXAR = "https://github.com/brazilianwildcats/wildtag-studio-beta";
 function demoTela() {
   const faixa = document.createElement("div");
   faixa.className = "demo-faixa";
-  faixa.innerHTML = `<span class="demo-selo">DEMO</span><span class="demo-txt"></span><button class="btn peq demo-baixar" disabled></button>`;
+  faixa.innerHTML = `<span class="demo-selo">DEMO</span><span class="demo-txt"></span><a class="btn peq demo-baixar" href="${DEMO_BAIXAR}" target="_blank" rel="noopener"></a>`;
   faixa.querySelector(".demo-txt").textContent = dt("faixa");
   faixa.querySelector(".demo-baixar").textContent = dt("baixar");
   document.body.prepend(faixa);
