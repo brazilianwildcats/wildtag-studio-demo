@@ -661,9 +661,9 @@ async function trocaIdiomaEtq(salvar = true) {
 }
 
 const DICA_FORMATO = {
-  mov: "Arraste o .mov para uma trilha acima do vídeo: o fundo já é transparente. Arquivo grande, qualidade máxima.",
-  png: "Uma pasta por animal com os quadros numerados (PNG com transparência). No editor, importe como \"sequência de imagens\".",
-  verde: "O fundo sai verde (azul ou magenta, se a etiqueta tiver verde: o nome do arquivo diz qual). No CapCut: Sobrepor → selecione a etiqueta → Remover fundo → Chroma key → toque na cor do fundo.",
+  mov: "Coloque o .mov numa trilha acima do vídeo: o fundo já é transparente.",
+  verde: "No CapCut: Sobrepor → Remover fundo → Chroma key → toque no fundo. Se a etiqueta tiver verde, o fundo sai azul ou magenta (o nome do arquivo diz qual).",
+  png: "Uma pasta de imagens por animal. No editor, importe como sequência de imagens.",
 };
 function dicaFormato() {
   const seg = { "1080p": 25, "1440p": 35, "2160p": 60, vertical: 28 }[q("#resolucao").value] * (+q("#fps").value / 30) * (+q("#dur").value / 5.5);
